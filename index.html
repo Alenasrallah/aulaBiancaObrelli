@@ -1,0 +1,999 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Aula: Como Analisar Seu Próprio Contrato | Dra. Bianca</title>
+<meta name="description" content="Aprenda a identificar cláusulas abusivas, juros excessivos e riscos no seu contrato bancário. Aula ao vivo com a Dra. Bianca, especialista em Direito Bancário Empresarial."/>
+
+<!-- Tailwind CDN v3 - JIT completo -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: '#1C2E3C',
+        }
+      }
+    }
+  }
+</script>
+
+<!-- Inter font -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1821661595178084');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1821661595178084&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<style>
+/* ── Base ── */
+html, body {
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  overflow-x: hidden;
+}
+html { scroll-behavior: smooth; }
+
+/* ── Glass card ── */
+.glass {
+  background: linear-gradient(135deg, rgba(28,46,60,.75) 0%, rgba(15,25,34,.60) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  backdrop-filter: blur(20px) saturate(1.2);
+}
+
+/* ── Dot grid texture ── */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ── Animations ── */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50%       { background-position: 100% 50%; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+@keyframes pulse-ring {
+  0%       { transform: scale(1); opacity: .7; }
+  70%, 100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 30px -8px rgba(99,102,241,.35); }
+  50%       { box-shadow: 0 0 55px -4px rgba(99,102,241,.60); }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+.animate-float      { animation: float 5s ease-in-out infinite; }
+.animate-glow       { animation: glow-pulse 3s ease-in-out infinite; }
+
+/* ── Scroll-reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity .65s ease-out, transform .65s ease-out;
+}
+.reveal.from-left  { transform: translateX(-32px); }
+.reveal.from-right { transform: translateX(32px); }
+.reveal.scale      { transform: scale(.93); }
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+.d1 { transition-delay: .10s; }
+.d2 { transition-delay: .20s; }
+.d3 { transition-delay: .30s; }
+.d4 { transition-delay: .40s; }
+.d5 { transition-delay: .50s; }
+
+/* ── Progress bar ── */
+.prog-bar {
+  width: 0%;
+  transition: width 1.8s ease-out;
+}
+
+/* ── Hero content — posicionamento via JS heroMobile() ── */
+.hero-content { margin-top: 0; padding-top: 0; }
+
+/* ── Lock card overlay ── */
+.lote-card-locked {
+  position: relative;
+}
+.lote-card-locked .lock-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background: rgba(14, 22, 30, 0.58);
+  z-index: 10;
+  pointer-events: none;
+}
+</style>
+</head>
+<body class="bg-[#1C2E3C] text-white antialiased">
+
+<!-- ─── AMBIENT BLOBS (fixed) ─── -->
+<div class="fixed inset-0 -z-10 pointer-events-none">
+  <div class="absolute inset-0 bg-[#1C2E3C]"></div>
+  <div class="absolute -top-[10%] left-1/2 -translate-x-1/2 w-[900px] h-[580px] bg-indigo-900/[0.14] rounded-full blur-[130px]"></div>
+  <div class="absolute bottom-0 right-0 w-[480px] h-[480px] bg-blue-900/[0.08] rounded-full blur-[100px]"></div>
+  <div class="absolute top-[40%] left-0 w-[360px] h-[360px] bg-indigo-800/[0.06] rounded-full blur-[100px]"></div>
+</div>
+
+
+
+
+<!-- ═══════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section id="hero" class="relative overflow-hidden flex flex-col dot-grid" style="min-height:100svh;min-height:100dvh;background-image:url('Hero-Desktop-Aula.webp');background-size:cover;background-position:right top">
+
+  <!-- Overlay mobile: gradiente de baixo p/ cima — escuro no texto, transparente no rosto -->
+  <div class="absolute inset-0 pointer-events-none lg:hidden"
+       style="background: linear-gradient(to top, rgba(28,46,60,.95) 0%, rgba(28,46,60,.85) 40%, rgba(28,46,60,.30) 70%, transparent 100%)"></div>
+
+  <!-- Overlay desktop: gradiente esquerda + leve escurecimento geral -->
+  <div class="absolute inset-0 pointer-events-none hidden lg:block"
+       style="background: linear-gradient(to right, rgba(15,22,30,.92) 0%, rgba(15,22,30,.85) 38%, rgba(15,22,30,.45) 60%, rgba(15,22,30,.18) 80%, rgba(15,22,30,.28) 100%)"></div>
+
+  <div class="hero-content relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-8 lg:pb-20">
+    <div class="max-w-2xl text-left">
+
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-white/[0.12] bg-white/[0.06] mb-4 sm:mb-6 reveal">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"
+                style="animation: pulse-ring 2s cubic-bezier(0,0,.2,1) infinite"></span>
+          <span class="relative flex rounded-full h-2.5 w-2.5 bg-red-400"></span>
+        </span>
+        <span class="text-sm text-white/80 font-medium">Aula ao Vivo &nbsp;·&nbsp; Data em Breve</span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] mb-3 sm:mb-5 reveal d1">
+        Como posso<br/>
+        <span class="bg-clip-text text-transparent animate-gradient"
+              style="background-image: linear-gradient(90deg, #818cf8, #93c5fd, #818cf8)">
+          analisar meu próprio<br/>contrato?
+        </span>
+      </h1>
+
+      <!-- Sub -->
+      <p class="text-base sm:text-xl text-white/60 leading-relaxed mb-2 sm:mb-3 reveal d2">
+        Aprenda na prática a identificar cláusulas abusivas, juros excessivos e armadilhas ocultas. Sem precisar ser advogado.
+      </p>
+      <p class="text-xs sm:text-sm text-white/35 italic mb-6 sm:mb-10 reveal d2">Uma aula que pode poupar anos de pagamento indevido.</p>
+
+      <!-- Info pills -->
+      <div class="flex flex-wrap items-center justify-start gap-2 sm:gap-3 mb-6 sm:mb-10 reveal d3">
+
+        <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.06] border border-white/[0.09]">
+          <svg class="w-4 h-4 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span class="text-sm text-white/70">Data a divulgar</span>
+        </div>
+
+        <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.06] border border-white/[0.09]">
+          <svg class="w-4 h-4 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span class="text-sm text-white/70">~90 min de conteúdo</span>
+        </div>
+
+        <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.06] border border-white/[0.09]">
+          <svg class="w-4 h-4 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M15 10l4.553-2.069A1 1 0 0121 8.87V15.13a1 1 0 01-1.447.899L15 14M3 8h12a2 2 0 012 2v4a2 2 0 01-2 2H3a2 2 0 01-2-2v-4a2 2 0 012-2z"/>
+          </svg>
+          <span class="text-sm text-white/70">100% Online</span>
+        </div>
+
+        <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.06] border border-white/[0.09]">
+          <svg class="w-4 h-4 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span class="text-sm text-white/70">Certificado de Participação</span>
+        </div>
+
+      </div>
+
+      <!-- CTA -->
+      <div class="flex flex-col sm:flex-row gap-3 justify-start reveal d4">
+        <a href="#lotes"
+           class="flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-semibold text-base transition-all duration-200 hover:scale-105 group"
+           style="background: linear-gradient(135deg, #6366f1, #2563eb); box-shadow: 0 12px 32px rgba(99,102,241,.42)">
+          Garantir minha vaga agora
+          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Social proof micro -->
+      <div class="mt-5 sm:mt-8 flex items-center justify-start gap-3 reveal d5">
+        <div class="flex -space-x-2">
+          <div class="w-8 h-8 rounded-full border-2 border-[#1C2E3C] flex items-center justify-center text-xs font-bold"
+               style="background: linear-gradient(135deg, rgba(99,102,241,.5), rgba(37,99,235,.4))">A</div>
+          <div class="w-8 h-8 rounded-full border-2 border-[#1C2E3C] flex items-center justify-center text-xs font-bold"
+               style="background: linear-gradient(135deg, rgba(99,102,241,.4), rgba(6,182,212,.4))">B</div>
+          <div class="w-8 h-8 rounded-full border-2 border-[#1C2E3C] flex items-center justify-center text-xs font-bold"
+               style="background: linear-gradient(135deg, rgba(59,130,246,.5), rgba(99,102,241,.4))">C</div>
+          <div class="w-8 h-8 rounded-full border-2 border-[#1C2E3C] flex items-center justify-center text-xs text-white/40"
+               style="background: rgba(255,255,255,.05)">+</div>
+        </div>
+        <p class="text-sm text-white/45">
+          Preço de lançamento: <span class="text-amber-300 font-semibold">R$ 27</span>, disponível só no 1º lote
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-1.5 opacity-25 animate-float">
+    <span class="text-[10px] uppercase tracking-widest text-white/60">Saiba mais</span>
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+    </svg>
+  </div>
+
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     O QUE VOCÊ VAI APRENDER
+════════════════════════════════════════ -->
+<section class="border-t border-white/[0.06] px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/[0.08] mb-5 reveal">
+        <span class="w-2 h-2 bg-indigo-400 rounded-full" style="animation: pulse 2s cubic-bezier(.4,0,.6,1) infinite"></span>
+        <span class="text-sm text-white/70">Conteúdo da aula</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight reveal d1">
+        O que você vai dominar
+      </h2>
+      <p class="text-base text-white/55 mt-4 reveal d2">Conteúdo direto ao ponto. Sem juridiquês, sem enrolação.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <!-- Card 1 -->
+      <div class="glass rounded-[20px] border border-white/[0.08] p-6 hover:border-indigo-400/30 hover:scale-[1.02] transition-all duration-300 reveal">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-4 border border-indigo-400/20"
+             style="background: linear-gradient(135deg, rgba(99,102,241,.18), rgba(59,130,246,.08))">
+          <svg class="w-5 h-5 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </div>
+        <h3 class="text-base font-semibold mb-2">Como ler um contrato bancário</h3>
+        <p class="text-sm text-white/50 leading-relaxed">Os campos que importam, o que ignorar e onde estão as cláusulas que mais custam ao empresário.</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="glass rounded-[20px] border border-white/[0.08] p-6 hover:border-indigo-400/30 hover:scale-[1.02] transition-all duration-300 reveal d1">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-4 border border-indigo-400/20"
+             style="background: linear-gradient(135deg, rgba(99,102,241,.18), rgba(59,130,246,.08))">
+          <svg class="w-5 h-5 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+        </div>
+        <h3 class="text-base font-semibold mb-2">Identificar cláusulas abusivas</h3>
+        <p class="text-sm text-white/50 leading-relaxed">Checklist prático com os termos mais comuns que violam o CDC e podem ser revisados na Justiça.</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="glass rounded-[20px] border border-white/[0.08] p-6 hover:border-indigo-400/30 hover:scale-[1.02] transition-all duration-300 reveal d2">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-4 border border-indigo-400/20"
+             style="background: linear-gradient(135deg, rgba(99,102,241,.18), rgba(59,130,246,.08))">
+          <svg class="w-5 h-5 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+          </svg>
+        </div>
+        <h3 class="text-base font-semibold mb-2">Calcular se os juros estão corretos</h3>
+        <p class="text-sm text-white/50 leading-relaxed">Método simples para comparar a taxa do seu contrato com os limites do Banco Central e da jurisprudência.</p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="glass rounded-[20px] border border-white/[0.08] p-6 hover:border-indigo-400/30 hover:scale-[1.02] transition-all duration-300 reveal d1">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-4 border border-indigo-400/20"
+             style="background: linear-gradient(135deg, rgba(99,102,241,.18), rgba(59,130,246,.08))">
+          <svg class="w-5 h-5 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h3 class="text-base font-semibold mb-2">Entender as garantias que você deu</h3>
+        <p class="text-sm text-white/50 leading-relaxed">O que é aval, fiança e alienação fiduciária, e como saber se você está exposto além do necessário.</p>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="glass rounded-[20px] border border-white/[0.08] p-6 hover:border-indigo-400/30 hover:scale-[1.02] transition-all duration-300 reveal d2">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-4 border border-indigo-400/20"
+             style="background: linear-gradient(135deg, rgba(99,102,241,.18), rgba(59,130,246,.08))">
+          <svg class="w-5 h-5 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+          </svg>
+        </div>
+        <h3 class="text-base font-semibold mb-2">Como negociar com o banco</h3>
+        <p class="text-sm text-white/50 leading-relaxed">O script de abordagem que posiciona você como parte informada e aumenta seu poder de barganha.</p>
+      </div>
+
+      <!-- Card 6 - bonus -->
+      <div class="glass rounded-[20px] border border-white/[0.08] p-6 hover:border-emerald-400/35 hover:scale-[1.02] transition-all duration-300 reveal d3 relative" style="border-color: rgba(52,211,153,.2)">
+        <div class="absolute -top-3 left-5 px-3 py-0.5 rounded-full text-[11px] font-semibold"
+             style="background: linear-gradient(135deg, #6366f1, #2563eb)">Bônus exclusivo</div>
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-4 mt-2 border border-emerald-400/20"
+             style="background: linear-gradient(135deg, rgba(16,185,129,.18), rgba(6,182,212,.08))">
+          <svg class="w-5 h-5 text-emerald-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+        </div>
+        <h3 class="text-base font-semibold mb-2">Checklist em PDF para baixar</h3>
+        <p class="text-sm text-white/50 leading-relaxed">Roteiro completo para análise do seu contrato. Use mesmo depois da aula, quando precisar.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     PARA QUEM É
+════════════════════════════════════════ -->
+<section id="para-quem" class="border-t border-white/[0.06] px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+
+      <!-- Esquerda -->
+      <div class="reveal from-right">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/[0.08] mb-6">
+          <span class="w-2 h-2 bg-indigo-400 rounded-full" style="animation: pulse 2s cubic-bezier(.4,0,.6,1) infinite"></span>
+          <span class="text-sm text-white/70">Para quem é essa aula</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight mb-5">
+          Essa aula foi feita
+          <span class="bg-clip-text text-transparent animate-gradient"
+                style="background-image: linear-gradient(90deg, #818cf8, #93c5fd, #818cf8)">
+            para você
+          </span> se…
+        </h2>
+        <p class="text-base text-white/55 leading-relaxed mb-8">
+          Você não precisa ser advogado para entender o que está assinando. Precisa de alguém que traduza a linguagem jurídica com clareza. E é exatamente isso que essa aula entrega.
+        </p>
+        <div class="p-5 rounded-2xl border border-indigo-400/20" style="background: rgba(99,102,241,.07)">
+          <p class="text-sm text-indigo-100 leading-relaxed">
+            <span class="font-semibold">Importante:</span> Essa não é uma aula teórica. Você vai sair com ferramentas práticas para analisar contratos reais, incluindo o seu.
+          </p>
+        </div>
+      </div>
+
+      <!-- Direita - checklist -->
+      <div class="space-y-3 reveal from-left">
+
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white/[0.04] border border-white/[0.07] hover:bg-white/[0.06] hover:border-white/[0.12] transition-all duration-200">
+          <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5 border border-indigo-400/25"
+               style="background: rgba(99,102,241,.14)">
+            <svg class="w-4 h-4 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-white/90 mb-0.5">Você tem um contrato bancário ativo</p>
+            <p class="text-xs text-white/45 leading-relaxed">Empréstimo, financiamento, capital de giro, conta garantida ou qualquer instrumento com o banco.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white/[0.04] border border-white/[0.07] hover:bg-white/[0.06] hover:border-white/[0.12] transition-all duration-200 d1">
+          <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5 border border-indigo-400/25"
+               style="background: rgba(99,102,241,.14)">
+            <svg class="w-4 h-4 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-white/90 mb-0.5">Você suspeita que está pagando mais do que deveria</p>
+            <p class="text-xs text-white/45 leading-relaxed">A parcela não para de crescer ou o saldo devedor não reduz como esperado.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white/[0.04] border border-white/[0.07] hover:bg-white/[0.06] hover:border-white/[0.12] transition-all duration-200 d2">
+          <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5 border border-indigo-400/25"
+               style="background: rgba(99,102,241,.14)">
+            <svg class="w-4 h-4 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-white/90 mb-0.5">Você nunca leu o contrato com atenção</p>
+            <p class="text-xs text-white/45 leading-relaxed">Assinou na urgência e não sabe ao certo o que está comprometido ou garantido.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white/[0.04] border border-white/[0.07] hover:bg-white/[0.06] hover:border-white/[0.12] transition-all duration-200 d3">
+          <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5 border border-indigo-400/25"
+               style="background: rgba(99,102,241,.14)">
+            <svg class="w-4 h-4 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-white/90 mb-0.5">Você quer renegociar mas não sabe por onde começar</p>
+            <p class="text-xs text-white/45 leading-relaxed">Falta base técnica para chegar ao banco com argumentos sólidos.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white/[0.04] border border-white/[0.07] hover:bg-white/[0.06] hover:border-white/[0.12] transition-all duration-200 d4">
+          <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5 border border-indigo-400/25"
+               style="background: rgba(99,102,241,.14)">
+            <svg class="w-4 h-4 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-white/90 mb-0.5">Você vai assinar um novo contrato em breve</p>
+            <p class="text-xs text-white/45 leading-relaxed">Saber o que analisar antes de assinar pode evitar anos de problema.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     LOTES
+════════════════════════════════════════ -->
+<section id="lotes" class="border-t border-white/[0.06] px-4 sm:px-6 lg:px-8 py-16 sm:py-28 relative overflow-hidden">
+
+  <div class="absolute inset-0 pointer-events-none"
+       style="background: radial-gradient(ellipse 70% 42% at 50% 50%, rgba(99,102,241,.10), transparent)"></div>
+
+  <div class="max-w-6xl mx-auto relative">
+
+    <!-- Heading -->
+    <div class="text-center max-w-xl mx-auto mb-14">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/[0.08] mb-5 reveal">
+        <span class="w-2 h-2 rounded-full bg-amber-400" style="animation: pulse 2s cubic-bezier(.4,0,.6,1) infinite"></span>
+        <span class="text-sm text-white/70">Ingresso para a aula ao vivo</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight reveal d1">
+        Garanta sua entrada<br/>pelo menor preço.
+      </h2>
+      <p class="text-base text-white/55 mt-4 reveal d2">Um único ingresso dá acesso à aula ao vivo. O preço sobe a cada lote — sem exceções.</p>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+
+      <!-- ── LOTE 1: DESTAQUE ── -->
+      <div class="relative reveal d1 animate-glow" style="border-radius: 22px">
+
+        <!-- Badge flutuante -->
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[#1C2E3C] text-xs font-bold whitespace-nowrap shadow-lg"
+             style="background: linear-gradient(135deg, #fbbf24, #fb923c); box-shadow: 0 6px 20px rgba(251,191,36,.4)">
+          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+          MELHOR PREÇO · 1º LOTE
+        </div>
+
+        <div class="glass rounded-[22px] border-2 p-7 pt-10"
+             style="border-color: rgba(129,140,248,.5)">
+
+          <div class="text-center mb-6">
+            <p class="text-xs font-mono uppercase tracking-widest text-indigo-300/70 mb-3">1º Lote · Ativo agora</p>
+            <div class="flex items-end justify-center gap-1 mb-1">
+              <span class="text-base text-white/40 font-medium" style="align-self: flex-start; margin-top: 12px">R$</span>
+              <span class="text-6xl font-bold tracking-tight">27</span>
+            </div>
+            <p class="text-xs text-white/35 mt-1">pagamento único · acesso imediato</p>
+          </div>
+
+          <!-- O que está incluso -->
+          <ul class="space-y-2.5 mb-7">
+            <li class="flex items-center gap-3 text-sm text-white/75">
+              <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+              Acesso à aula ao vivo com a Dra. Bianca
+            </li>
+            <li class="flex items-center gap-3 text-sm text-white/75">
+              <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+              Sessão de perguntas e respostas ao vivo
+            </li>
+            <li class="flex items-center gap-3 text-sm text-white/75">
+              <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+              Gravação disponível por 30 dias
+            </li>
+            <li class="flex items-center gap-3 text-sm text-white/75">
+              <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+              Checklist PDF para download
+            </li>
+            <li class="flex items-center gap-3 text-sm text-white/75">
+              <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+              Certificado de participação
+            </li>
+          </ul>
+
+          <a href="https://wa.me/5511919846328?text=Ol%C3%A1!%20Quero%20garantir%20minha%20vaga%20no%201%C2%BA%20lote%20da%20aula%20%22Como%20analisar%20meu%20pr%C3%B3prio%20contrato%22."
+             target="_blank" rel="noopener"
+             class="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-2xl font-semibold text-base transition-all duration-200 hover:scale-105 group"
+             style="background: linear-gradient(135deg, #6366f1, #2563eb); box-shadow: 0 10px 28px rgba(99,102,241,.40)">
+            Quero entrar no 1º Lote
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/>
+            </svg>
+          </a>
+
+          <p class="text-center text-xs text-white/25 mt-3">Pagamento via Pix, cartão ou boleto</p>
+        </div>
+      </div>
+
+
+      <!-- ── LOTE 2: TRAVADO ── -->
+      <div class="lote-card-locked reveal d2">
+        <!-- Overlay de travamento -->
+        <div class="lock-overlay"></div>
+
+        <div class="glass rounded-[22px] border border-white/[0.08] p-7">
+
+          <!-- Ícone cadeado -->
+          <div class="flex justify-center mb-5">
+            <div class="w-14 h-14 rounded-full flex items-center justify-center border border-white/[0.1]"
+                 style="background: rgba(255,255,255,.04)">
+              <svg class="w-6 h-6 text-white/25" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0110 0v4"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="text-center mb-6 opacity-50">
+            <p class="text-xs font-mono uppercase tracking-widest text-white/35 mb-3">2º Lote · Em breve</p>
+            <div class="flex items-end justify-center gap-1 mb-1">
+              <span class="text-base text-white/30 font-medium" style="align-self: flex-start; margin-top: 12px">R$</span>
+              <span class="text-6xl font-bold tracking-tight text-white/50">47</span>
+            </div>
+            <p class="text-xs text-white/25 mt-1">abre após o encerramento do 1º lote</p>
+          </div>
+
+          <!-- Alerta de aumento -->
+          <div class="mb-6 p-3.5 rounded-2xl border border-red-400/15 opacity-70"
+               style="background: rgba(239,68,68,.05)">
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-red-400/70 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <div>
+                <p class="text-xs font-semibold text-red-300/70">Aumento programado</p>
+                <p class="text-xs text-white/35 mt-0.5">Preço sobe para R$ 67 em 04/07</p>
+              </div>
+            </div>
+          </div>
+
+          <ul class="space-y-2.5 mb-7 opacity-40">
+            <li class="flex items-center gap-3 text-sm text-white/50">
+              <svg class="w-4 h-4 text-white/20 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+              Acesso à aula ao vivo com a Dra. Bianca
+            </li>
+            <li class="flex items-center gap-3 text-sm text-white/50">
+              <svg class="w-4 h-4 text-white/20 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+              Sessão de perguntas e respostas ao vivo
+            </li>
+            <li class="flex items-center gap-3 text-sm text-white/50">
+              <svg class="w-4 h-4 text-white/20 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+              Gravação disponível por 30 dias
+            </li>
+            <li class="flex items-center gap-3 text-sm text-white/50">
+              <svg class="w-4 h-4 text-white/20 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+              Checklist PDF para download
+            </li>
+            <li class="flex items-center gap-3 text-sm text-white/50">
+              <svg class="w-4 h-4 text-white/20 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+              Certificado de participação
+            </li>
+          </ul>
+
+          <div class="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-2xl text-white/25 text-sm border border-white/[0.06]"
+               style="background: rgba(255,255,255,.03); cursor: not-allowed">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0110 0v4"/>
+            </svg>
+            Disponível em breve
+          </div>
+          <p class="text-center text-xs text-white/15 mt-3">Abre após o encerramento do 1º lote</p>
+        </div>
+      </div>
+
+
+      <!-- ── LOTE 3: TRAVADO ── -->
+      <div class="lote-card-locked reveal d3">
+        <div class="lock-overlay"></div>
+
+        <div class="glass rounded-[22px] border border-white/[0.06] p-7">
+
+          <div class="flex justify-center mb-5">
+            <div class="w-14 h-14 rounded-full flex items-center justify-center border border-white/[0.07]"
+                 style="background: rgba(255,255,255,.03)">
+              <svg class="w-6 h-6 text-white/15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0110 0v4"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="text-center mb-6 opacity-40">
+            <p class="text-xs font-mono uppercase tracking-widest text-white/25 mb-3">3º Lote · Último</p>
+            <div class="flex items-end justify-center gap-1 mb-1">
+              <span class="text-base text-white/25 font-medium" style="align-self: flex-start; margin-top: 12px">R$</span>
+              <span class="text-6xl font-bold tracking-tight text-white/35">67</span>
+            </div>
+            <p class="text-xs text-white/20 mt-1">abre após esgotamento do 2º lote</p>
+          </div>
+
+          <div class="mb-6 p-3.5 rounded-2xl border border-red-400/10 opacity-50"
+               style="background: rgba(239,68,68,.03)">
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-red-400/50 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <div>
+                <p class="text-xs font-semibold text-red-300/50">Aumento programado</p>
+                <p class="text-xs text-white/25 mt-0.5">Preço sobe para R$ 97 em 11/07</p>
+              </div>
+            </div>
+          </div>
+
+          <ul class="space-y-2.5 mb-7 opacity-30">
+            <li class="flex items-center gap-3 text-sm text-white/40">
+              <svg class="w-4 h-4 text-white/15 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+              Acesso à aula ao vivo com a Dra. Bianca
+            </li>
+            <li class="flex items-center gap-3 text-sm text-white/40">
+              <svg class="w-4 h-4 text-white/15 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+              Sessão de perguntas e respostas ao vivo
+            </li>
+            <li class="flex items-center gap-3 text-sm text-white/40">
+              <svg class="w-4 h-4 text-white/15 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+              Gravação disponível por 30 dias
+            </li>
+            <li class="flex items-center gap-3 text-sm text-white/40">
+              <svg class="w-4 h-4 text-white/15 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+              Checklist PDF para download
+            </li>
+            <li class="flex items-center gap-3 text-sm text-white/40">
+              <svg class="w-4 h-4 text-white/15 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+              Certificado de participação
+            </li>
+          </ul>
+
+          <div class="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-2xl text-white/15 text-sm border border-white/[0.04]"
+               style="background: rgba(255,255,255,.02); cursor: not-allowed">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0110 0v4"/>
+            </svg>
+            Disponível em breve
+          </div>
+          <p class="text-center text-xs text-white/10 mt-3">Abre após o encerramento do 2º lote</p>
+        </div>
+      </div>
+
+    </div><!-- /grid cards -->
+
+    <!-- Aviso urgência -->
+    <div class="mt-10 flex justify-center reveal d2">
+      <div class="flex items-center gap-3 px-5 py-3.5 rounded-2xl border border-amber-400/20"
+           style="background: rgba(251,191,36,.06)">
+        <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+        </svg>
+        <p class="text-sm text-amber-200/75">
+          Quando o 1º lote encerrar, <span class="font-semibold text-amber-300">não há retorno ao preço atual.</span>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     SOBRE A DRA. BIANCA
+════════════════════════════════════════ -->
+<section id="sobre" class="border-t border-white/[0.06] px-4 sm:px-6 lg:px-8 py-16 sm:py-28">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-center">
+
+      <!-- Foto -->
+      <div class="lg:col-span-2 flex justify-center reveal from-right">
+        <div class="relative w-64 sm:w-72 lg:w-full" style="max-width: 340px">
+
+          <!-- Glow de fundo -->
+          <div class="absolute -inset-5 rounded-[36px] blur-2xl pointer-events-none"
+               style="background: linear-gradient(135deg, rgba(99,102,241,.15), rgba(37,99,235,.08))"></div>
+
+          <!-- Foto container -->
+          <div class="relative rounded-[28px] overflow-hidden border border-white/[0.10]"
+               style="aspect-ratio: 3/4; background: linear-gradient(135deg, rgba(28,46,60,.9), rgba(15,25,34,.8))">
+            <img src="hero-mobile.webp"
+                 alt="Dra. Bianca, Especialista em Direito Bancário"
+                 class="w-full h-full object-cover object-top"
+                 loading="lazy"/>
+            <div class="absolute bottom-0 inset-x-0 h-20 pointer-events-none"
+                 style="background: linear-gradient(to top, #1C2E3C, transparent)"></div>
+          </div>
+
+          <!-- Badge credencial -->
+          <div class="absolute -bottom-4 -right-4 px-4 py-2.5 rounded-2xl border border-indigo-400/25 shadow-xl"
+               style="background: linear-gradient(135deg, rgba(28,46,60,.85), rgba(15,25,34,.75)); backdrop-filter: blur(12px)">
+            <p class="text-xs text-white/45 font-mono uppercase tracking-wider">Especialista</p>
+            <p class="text-sm font-semibold text-indigo-200 mt-0.5">Direito Bancário</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conteúdo -->
+      <div class="lg:col-span-3 reveal from-left">
+
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/[0.08] mb-6">
+          <span class="w-2 h-2 bg-indigo-400 rounded-full" style="animation: pulse 2s cubic-bezier(.4,0,.6,1) infinite"></span>
+          <span class="text-sm text-white/70">Quem vai te ensinar</span>
+        </div>
+
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight mb-2">
+          Dra.
+          <span class="bg-clip-text text-transparent animate-gradient"
+                style="background-image: linear-gradient(90deg, #818cf8, #93c5fd, #818cf8)">Bianca</span>
+        </h2>
+        <p class="text-base text-white/40 mb-6 font-medium">Advogada Especialista em Direito Bancário Empresarial</p>
+
+        <p class="text-base text-white/65 leading-relaxed mb-5">
+          Ao longo dos últimos anos, a Dra. Bianca analisou mais de <strong class="text-white/85 font-semibold">350 contratos bancários</strong> e identificou mais de <strong class="text-white/85 font-semibold">R$ 24 milhões</strong> em cobranças passíveis de revisão. Valores que empresários pagavam sem saber que tinham o direito de contestar.
+        </p>
+
+        <p class="text-base text-white/65 leading-relaxed mb-8">
+          Sua missão nessa aula é colocar nas suas mãos o mesmo olhar técnico que um advogado especializado usa ao abrir um contrato. Sem rodeios, sem teoria desnecessária. Só o que realmente importa para você agir.
+        </p>
+
+        <!-- Credenciais -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+
+          <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+            <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border border-indigo-400/20"
+                 style="background: rgba(99,102,241,.12)">
+              <svg class="w-4 h-4 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+            <span class="text-sm text-white/65">Especialização em Direito Bancário</span>
+          </div>
+
+          <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+            <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border border-indigo-400/20"
+                 style="background: rgba(99,102,241,.12)">
+              <svg class="w-4 h-4 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <span class="text-sm text-white/65">+350 contratos analisados</span>
+          </div>
+
+          <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+            <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border border-indigo-400/20"
+                 style="background: rgba(99,102,241,.12)">
+              <svg class="w-4 h-4 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+              </svg>
+            </div>
+            <span class="text-sm text-white/65">R$ 24M+ em revisões identificadas</span>
+          </div>
+
+          <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+            <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border border-indigo-400/20"
+                 style="background: rgba(99,102,241,.12)">
+              <svg class="w-4 h-4 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"/>
+              </svg>
+            </div>
+            <span class="text-sm text-white/65">Atendimento em todo o Brasil</span>
+          </div>
+
+        </div>
+
+        <a href="#lotes"
+           class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl font-semibold text-sm transition-all duration-200 hover:scale-105 group"
+           style="background: linear-gradient(135deg, #6366f1, #2563eb); box-shadow: 0 10px 28px rgba(99,102,241,.40)">
+          Quero aprender com a Dra. Bianca
+          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/>
+          </svg>
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer class="border-t border-white/[0.06] py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 mb-10">
+
+      <div class="col-span-2 sm:col-span-1">
+        <div class="mb-4">
+          <picture>
+            <source srcset="logo.webp" type="image/webp"/>
+            <img src="Logo Dourado v1.png" alt="Bianca Advocacia"
+                 class="h-12" width="142" height="48" loading="lazy"/>
+          </picture>
+        </div>
+        <p class="text-sm text-white/40 leading-relaxed">Especialistas em revisão estratégica de contratos bancários para empresários.</p>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-semibold mb-4">Aula</h4>
+        <ul class="space-y-2">
+          <li><a href="#para-quem" class="text-sm text-white/40 hover:text-white/70 transition-colors">Para quem é</a></li>
+          <li><a href="#lotes" class="text-sm text-white/40 hover:text-white/70 transition-colors">Lotes e preços</a></li>
+          <li><a href="#sobre" class="text-sm text-white/40 hover:text-white/70 transition-colors">Sobre a Dra. Bianca</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-semibold mb-4">Escritório</h4>
+        <ul class="space-y-2">
+          <li><a href="index.html" class="text-sm text-white/40 hover:text-white/70 transition-colors">Site principal</a></li>
+          <li><span class="text-sm text-white/40">Análise de Contratos</span></li>
+          <li><span class="text-sm text-white/40">Proteção Patrimonial</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-semibold mb-4">Contato</h4>
+        <a href="https://wa.me/5511919846328?text=Ol%C3%A1!%20Tenho%20d%C3%BAdvidas%20sobre%20a%20aula."
+           target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm transition-colors border border-emerald-400/20 hover:bg-emerald-500/20"
+           style="background: rgba(16,185,129,.1); color: rgb(110,231,183)">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          WhatsApp
+        </a>
+      </div>
+
+    </div>
+
+    <div class="flex flex-col sm:flex-row items-center justify-between pt-8 border-t border-white/[0.06] gap-3">
+      <p class="text-xs text-white/25">© 2026 Bianca Advocacia. Todos os direitos reservados.</p>
+      <p class="text-xs text-white/20">OAB/XX 000.000</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/5511919846328?text=Ol%C3%A1!%20Tenho%20interesse%20na%20aula%20%22Como%20analisar%20meu%20pr%C3%B3prio%20contrato%22."
+   target="_blank" rel="noopener" title="Falar pelo WhatsApp"
+   class="fixed bottom-7 right-7 z-50 w-14 h-14 flex items-center justify-center rounded-full transition-transform duration-200 hover:scale-110"
+   style="background: linear-gradient(135deg, #25D366, #128C7E); box-shadow: 0 4px 20px rgba(37,211,102,.4)">
+  <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+
+<script>
+// ── Smooth scroll ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// ── Scroll-reveal ──
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // trigger progress bars inside
+      e.target.querySelectorAll('.prog-bar').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// Also watch parent containers for prog-bars not directly inside .reveal
+document.querySelectorAll('.glass').forEach(el => revealObs.observe(el));
+
+// ── Hero mobile: background-position + conteúdo ancorado na base ──
+function heroMobile() {
+  const section = document.getElementById('hero');
+  const content = document.querySelector('.hero-content');
+  if (!section || !content) return;
+  if (window.innerWidth < 1024) {
+    section.style.justifyContent     = 'flex-end';
+    section.style.backgroundPosition = '95% 5%';
+    content.style.marginTop          = '0';
+    content.style.paddingTop         = '0';
+    content.style.paddingBottom      = '2.5rem';
+  } else {
+    section.style.justifyContent     = 'center';
+    section.style.backgroundPosition = 'right top';
+    content.style.marginTop          = '0';
+    content.style.paddingTop         = '0';
+    content.style.paddingBottom      = '0';
+  }
+}
+heroMobile();
+window.addEventListener('resize', heroMobile);
+
+// ── Meta Pixel: Lead em cliques CTA ──
+document.addEventListener('click', e => {
+  if (e.target.closest('a[href*="wa.me"]') && typeof fbq === 'function') fbq('track', 'Lead');
+  if (e.target.closest('a[href="#lotes"]') && typeof fbq === 'function') fbq('track', 'ViewContent');
+});
+</script>
+</body>
+</html>

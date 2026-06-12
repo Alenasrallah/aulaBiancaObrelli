@@ -1,0 +1,9 @@
+node_modules/
+input.css
+optimize-images.mjs
+package.json
+package-lock.json
+# originais substituídos pelos arquivos hero-*.webp e logo.webp
+design-builder-_1_.webp
+design-builder.webp
+Logo-Dourado-v1.webp
