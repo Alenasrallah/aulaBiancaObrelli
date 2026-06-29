@@ -7,3 +7,10 @@ package-lock.json
 design-builder-_1_.webp
 design-builder.webp
 Logo-Dourado-v1.webp
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
